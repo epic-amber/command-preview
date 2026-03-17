@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output Control – Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <style>
+    /* ── Design Tokens ──────────────────────────────────────────── */
+    :root {
+      --accent:           #3296dc;
+      --surface:          #ffffff;
+      --border-input:     rgba(0, 0, 0, 0.13);
+      --text-high:        rgba(0, 0, 0, 0.80);
+      --text-primary:     rgba(0, 0, 0, 0.87);
+      --text-secondary:   rgba(0, 0, 0, 0.60);
+      --text-muted:       rgba(0, 0, 0, 0.54);
+      --text-disabled:    rgba(0, 0, 0, 0.38);
+      --text-balanced:    rgba(0, 0, 0, 0.50);
+      --text-tertiary:    #757575;
+      --bg-section:       rgba(0, 0, 0, 0.03);
+      --status-negative:  #c62828;
+      --status-neg-bg:    rgba(198, 40, 40, 0.10);
+      --shadow-card:      0px 2px 6px 0px rgba(0, 0, 0, 0.16);
+      --radius:           4px;
+
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+    }
+
+    /* ── Reset ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #e8e8e8;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    /* ── Card ───────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      width: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Card Header ────────────────────────────────────────────── */
+    .card-header {
+      display: flex;
+      align-items: center;
+      padding: var(--sp-4) var(--sp-3) var(--sp-4) var(--sp-6);
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .card-title {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0;
+      color: var(--text-high);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .card-tools {
+      display: flex;
+      align-items: flex-start;
+      padding: 0 var(--sp-2);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn .material-icons {
+      font-size: 24px;
+      color: rgba(0, 0, 0, 0.40);
+    }
+
+    /* ── Card Body ──────────────────────────────────────────────── */
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      padding: 0 var(--sp-6);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    /* ── Command Type Container ─────────────────────────────────── */
+    .cmd-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0;
+      width: 100%;
+    }
+
+    .cmd-section {
+      background: var(--bg-section);
+      border-radius: var(--radius);
+      padding: var(--sp-4);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+    }
+
+    /* ── Command Row Header ─────────────────────────────────────── */
+    .cmd-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .cmd-subtitle {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cmd-subtitle-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cmd-subtitle-text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.035px;
+      color: var(--text-muted);
+    }
+
+    .cmd-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      flex-shrink: 0;
+    }
+
+    .icon-ctrl {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* ── Inputs Container ───────────────────────────────────────── */
+    .inputs-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+      width: 100%;
+    }
+
+    /* ── Floating-label Input (fieldset/legend — native notch) ─── */
+    .input-field {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-fieldset {
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius);
+      padding: 0 var(--sp-3);
+      margin: 0;
+      min-inline-size: 0;
+      width: 100%;
+      background: var(--surface);
+      height: 56px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .input-fieldset__legend {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-disabled);
+      padding: 0 2px;
+      margin-left: 11px;
+      line-height: normal;
+      white-space: nowrap;
+    }
+
+    .input-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius);
+      height: 56px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-2) var(--sp-3);
+    }
+
+    .input-wrap--active {
+      border-width: 1.5px;
+    }
+
+    .input-wrap input,
+    .input-wrap .input-value {
+      flex: 1;
+      min-width: 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+      letter-spacing: 0.08px;
+      border: none;
+      outline: none;
+      background: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-wrap input { color: var(--text-primary); }
+
+    .input-wrap input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.80;
+    }
+
+    .input-placeholder {
+      color: var(--text-secondary);
+      opacity: 0.80;
+    }
+
+    .input-filled {
+      color: var(--text-primary);
+    }
+
+    /* icon inside input */
+    .input-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ── Radio Cards Row ────────────────────────────────────────── */
+    .radio-row {
+      display: flex;
+      gap: var(--sp-6);
+      align-items: center;
+      width: 100%;
+    }
+
+    .radio-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius);
+      padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-3);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .radio-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radio-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 20px;
+      width: 116px;
+      flex-shrink: 0;
+    }
+
+    .radio-label {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.035px;
+      color: var(--text-high);
+    }
+
+    .radio-desc {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.048px;
+      color: var(--text-balanced);
+    }
+
+    /* ── Tab Menu ───────────────────────────────────────────────── */
+    .tab-menu {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-input);
+      width: 100%;
+    }
+
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-3);
+      border: none;
+      border-bottom: 1px solid var(--border-input);
+      background: none;
+      cursor: pointer;
+      position: relative;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: 0.035px;
+      text-align: center;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab--active {
+      color: var(--text-primary);
+    }
+
+    .tab--active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab--inactive {
+      height: 44px;
+    }
+
+    /* ── Headers Section ────────────────────────────────────────── */
+    .headers-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+      width: 100%;
+    }
+
+    .headers-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .section-label {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 22px;
+      letter-spacing: 0.08px;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .add-btn__text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      letter-spacing: 0.014px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      width: 100%;
+    }
+
+    .kv-inputs {
+      display: flex;
+      flex: 1;
+      gap: var(--sp-3);
+      align-items: center;
+      min-width: 0;
+    }
+
+    .kv-inputs .input-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kv-delete {
+      display: flex;
+      align-items: center;
+      padding: var(--sp-1);
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ── Button Container ───────────────────────────────────────── */
+    .btn-container {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: var(--sp-4) var(--sp-6);
+      width: 100%;
+    }
+
+    .outline-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-1);
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius);
+      padding: 0 var(--sp-4);
+      height: 36px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .outline-btn__icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outline-btn__text {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 36px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ── Warning Footer ─────────────────────────────────────────── */
+    .warning-footer {
+      background: var(--surface);
+      padding: 0 var(--sp-6) var(--sp-4);
+      width: 100%;
+    }
+
+    .warning-box {
+      background: var(--status-neg-bg);
+      border-radius: var(--sp-1);
+      padding: var(--sp-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .warning-text {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+      letter-spacing: 0.08px;
+      color: var(--status-negative);
+      opacity: 0.80;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Inline SVG Symbols ──────────────────────────────────────── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Device / wireless icon (nest_remote_comfort_sensor 16dp) -->
+  <symbol id="icon-device" viewBox="0 0 16 16">
+    <path d="M6.116 13.217C5.594 12.694 5.333 12.067 5.333 11.333c0-.733.261-1.361.783-1.883S7.267 8.667 8 8.667s1.361.261 1.883.783.784 1.15.784 1.883c0 .734-.262 1.361-.784 1.884S8.733 14 8 14s-1.361-.261-1.884-.783zm.825-.942c.261.261.575.392.942.392s.68-.13.942-.392c.261-.261.392-.575.392-.942s-.13-.68-.392-.942C7.563 10.63 7.25 10.5 7 10.5s-.68.13-.942.391c-.261.261-.391.575-.391.942s.13.68.391.942H6.94zM2.033 5.733L1.05 4.817C1.95 3.939 2.994 3.25 4.183 2.75S6.644 2 8 2c1.355 0 2.628.25 3.817.75s2.233 1.189 3.133 2.067l-.983.916C13.178 4.989 12.278 4.403 11.267 3.975 10.255 3.547 9.167 3.333 8 3.333S5.744 3.547 4.733 3.975C3.722 4.403 2.822 4.989 2.033 5.733zm9.5 2.283C11.067 7.594 10.533 7.264 9.933 7.025S8.689 6.667 8 6.667s-1.33.118-1.925.358C5.48 7.264 4.944 7.594 4.467 8.017l-.984-.917C4.083 6.544 4.77 6.111 5.542 5.8 6.314 5.489 7.133 5.333 8 5.333s1.683.156 2.45.467c.766.311 1.45.744 2.05 1.3l-.967.916z" fill="rgba(0,0,0,0.54)"/>
+  </symbol>
+  <!-- Software / code icon (code_24dp 16dp) -->
+  <symbol id="icon-code" viewBox="0 0 16 16">
+    <path d="M5.333 12L1.333 8l4-4 .95.95-3.067 3.067 3.05 3.05L5.333 12zm5.334 0-.95-.95 3.066-3.067-3.05-3.049.934-.934 4 4-4 4z" fill="rgba(0,0,0,0.54)"/>
+  </symbol>
+  <!-- Delete / trash icon (20dp) -->
+  <symbol id="icon-delete" viewBox="0 0 20 20">
+    <path d="M6.5 17c-.412 0-.766-.147-1.059-.44C5.147 16.266 5 15.913 5 15.5V5.5H4V4h4V3h4v1h4v1.5h-1v9.991c0 .422-.147.78-.44 1.071C14.265 16.854 13.913 17 13.5 17H6.5zm7-11.5h-7V15.5h7V5.5zM8 14h1.5V7H8v7zm2.5 0H12V7h-1.5v7z" fill="#757575"/>
+  </symbol>
+  <!-- Radio checked (blue fill) -->
+  <symbol id="icon-radio-checked" viewBox="0 0 24 24">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" fill="#3296DC"/>
+    <circle cx="12" cy="12" r="5" fill="#3296DC"/>
+  </symbol>
+  <!-- Radio unchecked (grey outline) -->
+  <symbol id="icon-radio-unchecked" viewBox="0 0 24 24">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" fill="rgba(0,0,0,0.4)"/>
+  </symbol>
+  <!-- Create / add icon (20dp) -->
+  <symbol id="icon-add" viewBox="0 0 20 20">
+    <path d="M10 4a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5H4.75a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 10 4z" fill="#757575"/>
+  </symbol>
+  <!-- Docs-add-on icon inside command-string input (24dp) -->
+  <symbol id="icon-docs-add" viewBox="0 0 24 24">
+    <path d="M16 20.975V17.975H13V15.975H16V12.975H18V15.975H21V17.975H18V20.975H16ZM4 18V16H11.075C11.025 16.35 11.0042 16.6833 11.0125 17C11.0208 17.3167 11.05 17.65 11.1 18H4ZM4 14V12H13.65C13.2667 12.2667 12.9208 12.5667 12.6125 12.9C12.3042 13.2333 12.0333 13.6 11.8 14H4ZM4 10V8H19V10H4ZM4 6V4H19V6H4Z" fill="black" fill-opacity="0.4"/>
+  </symbol>
+</svg>
+
+<!-- ── Card ──────────────────────────────────────────────────────── -->
+<article class="card" aria-label="Output control">
+
+  <!-- Header -->
+  <header class="card-header">
+    <h2 class="card-title">Output control</h2>
+    <div class="card-tools">
+      <button class="icon-btn" type="button" aria-label="Collapse">
+        <span class="material-icons">expand_more</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="card-body">
+
+    <!-- ── Command block 1: Device command ── -->
+    <div class="cmd-container">
+      <div class="cmd-section">
+        <!-- Section header -->
+        <div class="cmd-header">
+          <div class="cmd-subtitle">
+            <span class="cmd-subtitle-icon" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-device"/></svg>
+            </span>
+            <span class="cmd-subtitle-text">Device command</span>
+          </div>
+          <div class="cmd-menu">
+            <button class="icon-ctrl" type="button" aria-label="Delete command">
+              <svg width="20" height="20"><use href="#icon-delete"/></svg>
+            </button>
+          </div>
+        </div>
+        <!-- Inputs -->
+        <div class="inputs-container">
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">Command name</legend>
+            <span class="input-value input-placeholder">Enter command name</span>
+          </fieldset>
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">Command string</legend>
+            <span class="input-value input-placeholder" style="flex:1;min-width:0;">Enter command string</span>
+            <span class="input-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-docs-add"/></svg>
+            </span>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Command block 2: Software command ── -->
+    <div class="cmd-container">
+      <div class="cmd-section">
+        <!-- Section header -->
+        <div class="cmd-header">
+          <div class="cmd-subtitle">
+            <span class="cmd-subtitle-icon" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-code"/></svg>
+            </span>
+            <span class="cmd-subtitle-text">Software command</span>
+          </div>
+          <div class="cmd-menu">
+            <button class="icon-ctrl" type="button" aria-label="Delete command">
+              <svg width="20" height="20"><use href="#icon-delete"/></svg>
+            </button>
+          </div>
+        </div>
+        <!-- Radio cards -->
+        <div class="radio-row" role="radiogroup" aria-label="Command type">
+          <label class="radio-card">
+            <span class="radio-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-radio-checked"/></svg>
+            </span>
+            <span class="radio-text">
+              <span class="radio-label">Type 1 command</span>
+              <span class="radio-desc">Хз нужно описание?</span>
+            </span>
+            <input type="radio" name="cmd-type-1" value="type1" checked style="display:none"/>
+          </label>
+          <label class="radio-card">
+            <span class="radio-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-radio-unchecked"/></svg>
+            </span>
+            <span class="radio-text">
+              <span class="radio-label">Type 2 command</span>
+              <span class="radio-desc">Хз нужно описание?</span>
+            </span>
+            <input type="radio" name="cmd-type-1" value="type2" style="display:none"/>
+          </label>
+        </div>
+        <!-- Tab menu -->
+        <nav class="tab-menu" role="tablist">
+          <button class="tab tab--active" role="tab" aria-selected="true" aria-controls="tab-general-1">General</button>
+          <button class="tab tab--inactive" role="tab" aria-selected="false" aria-controls="tab-body-1">Body</button>
+        </nav>
+        <!-- Tab content: General -->
+        <div class="inputs-container" id="tab-general-1" role="tabpanel">
+          <!-- Node name input (active/filled — no floating label, 1.5px border) -->
+          <div class="input-field">
+            <div class="input-wrap input-wrap--active">
+              <span class="input-value input-filled">New Webhook node</span>
+            </div>
+          </div>
+          <!-- URL input with floating label -->
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">URL</legend>
+            <span class="input-value input-placeholder">https://example.com/webhook</span>
+          </fieldset>
+          <!-- Headers section -->
+          <div class="headers-section">
+            <div class="headers-row">
+              <span class="section-label">Headers</span>
+              <button class="add-btn" type="button">
+                <span aria-hidden="true">
+                  <svg width="20" height="20"><use href="#icon-add"/></svg>
+                </span>
+                <span class="add-btn__text">Add header</span>
+              </button>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row">
+                <div class="kv-inputs">
+                  <div class="input-wrap">
+                    <span class="input-value input-placeholder">Key</span>
+                  </div>
+                  <div class="input-wrap">
+                    <span class="input-value input-placeholder">Value</span>
+                  </div>
+                </div>
+                <button class="kv-delete" type="button" aria-label="Delete header">
+                  <svg width="20" height="20"><use href="#icon-delete"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Command block 3: Device command (second instance) ── -->
+    <div class="cmd-container">
+      <div class="cmd-section">
+        <div class="cmd-header">
+          <div class="cmd-subtitle">
+            <span class="cmd-subtitle-icon" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-device"/></svg>
+            </span>
+            <span class="cmd-subtitle-text">Device command</span>
+          </div>
+          <div class="cmd-menu">
+            <button class="icon-ctrl" type="button" aria-label="Delete command">
+              <svg width="20" height="20"><use href="#icon-delete"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="inputs-container">
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">Command name</legend>
+            <span class="input-value input-placeholder">Enter command name</span>
+          </fieldset>
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">Command string</legend>
+            <span class="input-value input-placeholder" style="flex:1;min-width:0;">Enter command string</span>
+            <span class="input-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-docs-add"/></svg>
+            </span>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Command block 4: Software command (second instance) ── -->
+    <div class="cmd-container">
+      <div class="cmd-section">
+        <div class="cmd-header">
+          <div class="cmd-subtitle">
+            <span class="cmd-subtitle-icon" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-code"/></svg>
+            </span>
+            <span class="cmd-subtitle-text">Software command</span>
+          </div>
+          <div class="cmd-menu">
+            <button class="icon-ctrl" type="button" aria-label="Delete command">
+              <svg width="20" height="20"><use href="#icon-delete"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="radio-row" role="radiogroup" aria-label="Command type">
+          <label class="radio-card">
+            <span class="radio-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-radio-checked"/></svg>
+            </span>
+            <span class="radio-text">
+              <span class="radio-label">Type 1 command</span>
+              <span class="radio-desc">Хз нужно описание?</span>
+            </span>
+            <input type="radio" name="cmd-type-2" value="type1" checked style="display:none"/>
+          </label>
+          <label class="radio-card">
+            <span class="radio-icon" aria-hidden="true">
+              <svg width="24" height="24"><use href="#icon-radio-unchecked"/></svg>
+            </span>
+            <span class="radio-text">
+              <span class="radio-label">Type 2 command</span>
+              <span class="radio-desc">Хз нужно описание?</span>
+            </span>
+            <input type="radio" name="cmd-type-2" value="type2" style="display:none"/>
+          </label>
+        </div>
+        <nav class="tab-menu" role="tablist">
+          <button class="tab tab--active" role="tab" aria-selected="true" aria-controls="tab-general-2">General</button>
+          <button class="tab tab--inactive" role="tab" aria-selected="false" aria-controls="tab-body-2">Body</button>
+        </nav>
+        <div class="inputs-container" id="tab-general-2" role="tabpanel">
+          <div class="input-field">
+            <div class="input-wrap input-wrap--active">
+              <span class="input-value input-filled">New Webhook node</span>
+            </div>
+          </div>
+          <fieldset class="input-fieldset">
+            <legend class="input-fieldset__legend">URL</legend>
+            <span class="input-value input-placeholder">https://example.com/webhook</span>
+          </fieldset>
+          <div class="headers-section">
+            <div class="headers-row">
+              <span class="section-label">Headers</span>
+              <button class="add-btn" type="button">
+                <span aria-hidden="true">
+                  <svg width="20" height="20"><use href="#icon-add"/></svg>
+                </span>
+                <span class="add-btn__text">Add header</span>
+              </button>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row">
+                <div class="kv-inputs">
+                  <div class="input-wrap">
+                    <span class="input-value input-placeholder">Key</span>
+                  </div>
+                  <div class="input-wrap">
+                    <span class="input-value input-placeholder">Value</span>
+                  </div>
+                </div>
+                <button class="kv-delete" type="button" aria-label="Delete header">
+                  <svg width="20" height="20"><use href="#icon-delete"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card-body -->
+
+  <!-- ── Button Container ── -->
+  <div class="btn-container">
+    <button class="outline-btn" type="button">
+      <span class="outline-btn__icon" aria-hidden="true">
+        <svg width="16" height="16"><use href="#icon-device"/></svg>
+      </span>
+      <span class="outline-btn__text">Add Device Command</span>
+    </button>
+    <button class="outline-btn" type="button">
+      <span class="outline-btn__icon" aria-hidden="true">
+        <svg width="16" height="16"><use href="#icon-code"/></svg>
+      </span>
+      <span class="outline-btn__text">Add Software Command</span>
+    </button>
+  </div>
+
+  <!-- ── Warning Footer ── -->
+  <div class="warning-footer">
+    <div class="warning-box" role="alert">
+      <p class="warning-text">The maximum number of commands (10) has been reached.</p>
+    </div>
+  </div>
+
+</article>
+
+<script>
+  // Tab switching within each software command section
+  document.querySelectorAll('.tab-menu').forEach(menu => {
+    menu.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        menu.querySelectorAll('.tab').forEach(t => {
+          t.classList.remove('tab--active');
+          t.classList.add('tab--inactive');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('tab--active');
+        tab.classList.remove('tab--inactive');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
+
+  // Radio card selection within each radio-row
+  document.querySelectorAll('.radio-row').forEach(row => {
+    row.querySelectorAll('.radio-card').forEach(card => {
+      card.addEventListener('click', () => {
+        // Deselect all cards in this row
+        row.querySelectorAll('.radio-card').forEach(c => {
+          c.querySelector('input[type="radio"]').checked = false;
+          c.querySelector('.radio-icon use').setAttribute('href', '#icon-radio-unchecked');
+        });
+        // Select clicked card
+        const input = card.querySelector('input[type="radio"]');
+        input.checked = true;
+        card.querySelector('.radio-icon use').setAttribute('href', '#icon-radio-checked');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
